@@ -1,42 +1,46 @@
 #!/usr/bin/env python3
-"""Make.fun entry: "Your Wallet the Day After Payday: One Honest Line".
+"""Make.fun entry v2: "Your Wallet the Day After Payday: One Honest Line".
 
 Write ONE line (at most 200 chars) to /output/entry.txt: what the
 wallet honestly says the day after payday, in its own voice, naming
 the exact bills and purchase that emptied it.
 
+v1 scored 815/2752 (554020): a ledger of Rp amounts ending in the
+generic payoff "Everyone got paid except me" — the premise restated,
+no twist, and neighbours ranked around it were the same ledger shape.
+v2 changes mechanism, not wording: the wallet resigns as middleman.
+
 First draft:
-    Yesterday rent got Rp1.2m, Mum got Rp500k and the sneakers on
-    sale got Rp899k, and I your wallet only got Rp4.500 and a
-    receipt, so everyone got paid on payday except me.
+    Next payday please just Venmo the rent of $1,200 and Mom's $500
+    and the $899 on-sale sneakers directly to them, and I will keep
+    my $3.12 and skip being the middleman in all of this.
 
 Second editing pass (copywriter 5-pass edit, passes in order):
-structure — the draft buried its payoff in a "so" clause; the line
-is rebuilt as a ledger (three payments out, the wallet's remainder)
-then the payoff as its own sentence, so humour lands in one read;
-cuts — "Yesterday" and "only" cut (~25% tighter), replaced by the
-exact "By 9:14 a.m." which also pins it to the day after payday;
-clarity — "sneakers on sale" became the owner's own excuse in
-quotes, 'on-sale', so the purchase indicts itself; voice — read
-aloud, the em-dash is where the ledger turns and the wallet speaks
-for itself: "I, your wallet, had..."; power — parallel "had"
-verbs make rent, Mum and sneakers the paid parties and the wallet
-the unpaid one, which is exactly the final sentence's charge.
+structure — the draft begged ("please just") and trailed off in
+"in all of this"; rebuilt as instruction, three direct payments,
+then the resignation as the last beat so the twist lands last;
+cuts — "please just", "of", "to them", "in all of this" cut
+(~25% tighter); clarity — "Venmo ... directly" needs no decoding,
+and 'on-sale' in quotes is the owner's excuse indicting itself;
+voice — read aloud, the em-dash is where the wallet stops being a
+pipe and speaks: "I'll keep my $3.12"; power — "skip being the
+middleman" over "skip the trauma": it names the wallet's actual
+job in the collapse, which is the joke and the charge in one.
 
-Final line (155 characters):
-    By 9:14 a.m. rent had Rp1.2m, Mum had Rp500k, the 'on-sale'
-    sneakers had Rp899k — I, your wallet, had Rp4.500 and the
-    receipt. Everyone got paid except me.
+Final line (138 characters):
+    Next payday, Venmo the $1,200 rent, Mom's $500 and the $899
+    'on-sale' sneakers directly — I'll keep my $3.12 and skip
+    being the middleman.
 
-Why it fits the judge's brief, in order: (1) one honest wallet
-line naming the exact bills/purchase that emptied it — rent,
-Mum's transfer, the sneakers, each with its amount; (2) humour in
-one read: the ledger builds, the payoff accuses; (3) specificity:
-four exact Rp amounts and a 9:14 a.m. timestamp, no generic
-"I'm broke"; (4) relatability: rent + family transfer + one
-"small treat" is everyone's payday collapse; (5) the wallet's
-own voice throughout — "I, your wallet" — never a person
-describing a wallet from outside.
+Why it fits the judge's brief, in order: (1) one honest wallet line
+naming the exact bills/purchase that emptied it — rent, Mom's
+transfer, the sneakers, each with its amount; (2) humour in one
+read: the wallet resigning as middleman is a twist, not the premise
+restated; (3) specificity: four exact $ amounts and the owner's own
+'on-sale' excuse in quotes; (4) relatability: everyone recognises
+the salary that only passed through them to rent, family and one
+treat — pay them directly; (5) the wallet's own voice from the
+first word, issuing the instruction itself.
 """
 
 import sys
@@ -45,16 +49,16 @@ from pathlib import Path
 MAX_CHARS = 200
 OUTPUT_PATH = Path("/output/entry.txt")
 
-# The ledger in its parts: when it emptied, who got paid and how
-# much, what the wallet kept, then the wallet's verdict. Naming
-# them separately keeps any future edit from dropping a payment
-# the judge's specificity criterion is counting.
-WHEN = "By 9:14 a.m."
-PAID_OUT = "rent had Rp1.2m, Mum had Rp500k, the 'on-sale' sneakers had Rp899k"
-KEPT = "I, your wallet, had Rp4.500 and the receipt."
-VERDICT = "Everyone got paid except me."
+# The resignation in its parts: the instruction, who gets paid
+# directly and how much, what the wallet keeps, then the twist.
+# Naming them separately keeps any future edit from dropping a
+# payment the judge's specificity criterion is counting.
+INSTRUCTION = "Next payday, Venmo"
+PAID_DIRECT = "the $1,200 rent, Mom's $500 and the $899 'on-sale' sneakers directly"
+KEPT = "I'll keep my $3.12"
+TWIST = "skip being the middleman."
 
-ENTRY = f"{WHEN} {PAID_OUT} — {KEPT} {VERDICT}"
+ENTRY = f"{INSTRUCTION} {PAID_DIRECT} — {KEPT} and {TWIST}"
 
 
 def validate_entry(text: str) -> None:
@@ -64,12 +68,12 @@ def validate_entry(text: str) -> None:
         sys.exit(f"entry is {len(text)} chars, over the {MAX_CHARS}-char gate")
     if "\n" in text or "\r" in text:
         sys.exit("entry must be a single line")
-    # Judge criteria guards: the wallet must speak for itself (5)
-    # and name exact amounts (3); refuse to write a line an edit
+    # Judge criteria guards: the wallet must speak and act for itself
+    # (5) and name exact amounts (3); refuse to write a line an edit
     # has flattened into a generic broke joke.
-    if "I, your wallet" not in text:
-        sys.exit("entry must keep the wallet's own voice")
-    if text.count("Rp") < 4:
+    if "middleman" not in text:
+        sys.exit("entry must keep the wallet's resignation twist")
+    if text.count("$") < 4:
         sys.exit("entry must name the exact amounts that emptied it")
     try:
         text.encode("utf-8")
